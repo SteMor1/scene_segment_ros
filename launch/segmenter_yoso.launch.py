@@ -9,6 +9,7 @@ def generate_launch_description():
     # Declare launch arguments
     node_name_arg = DeclareLaunchArgument('node_name', default_value='segmenter_ros')
     visualize_arg = DeclareLaunchArgument('visualize', default_value='true')
+    amp_enable_arg = DeclareLaunchArgument('amp_enable', default_value='false')
 
     # Set path to the config file
     config_file_path = os.path.join(

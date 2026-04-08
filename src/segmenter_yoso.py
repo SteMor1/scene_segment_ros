@@ -47,6 +47,9 @@ class Segmenter(Node):
         self.visualize = (
             self.get_parameter("visualize").get_parameter_value().bool_value
         )
+        self.enable_amp = (
+            self.get_parameter("amp_enable").get_parameter_value().bool_value
+        )
         modelName = (
             self.get_parameter("params.model_params.model_name")
             .get_parameter_value()
@@ -112,7 +115,7 @@ class Segmenter(Node):
 
             # Processing
             filteredSegments, filteredProbs = yosoSegmenter(
-                cvImage, self.model, self.classes
+                cvImage, self.model, self.classes,self.enable_amp
             )
             if self.visualize:
                 segmented_image = yosoVisualizer(

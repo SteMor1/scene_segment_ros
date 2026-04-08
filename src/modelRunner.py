@@ -107,7 +107,7 @@ def yosoInit(name: str, modelPath: str, configPath: str, confidence=0.5, overlap
     return model, cfg
 
 
-def yosoSegmenter(image, model, classes):
+def yosoSegmenter(image, model, classes, enable_amp=False):
     """
     Segments the given image using Panoptic FCN
 
@@ -127,6 +127,10 @@ def yosoSegmenter(image, model, classes):
     filteredProbs: np.ndarray
         The matrix of per pixel probabilities of shape (W, H, C)
     """
-    predictions = model(image)
+    if enable_amp and DEVICE.type == 'cuda':
+        with torch.autocast(device_type='cuda', dtype=torch.float16):
+            predictions = model(image)
+    else:
+        predictions = model(image)
     filteredSegments, filteredProbs = getFilteredSegments(predictions, classes)
     return filteredSegments, filteredProbs
